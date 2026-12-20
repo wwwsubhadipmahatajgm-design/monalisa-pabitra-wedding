@@ -1233,10 +1233,10 @@
               <p class="bnl">মঙ্গলবার, ২৩ ফেব্রুয়ারি ২০২৭</p>
               <p class="tm">Reception &amp; festive dinner</p>
               <p class="ven">মানিকপাড়া</p>
-              <p class="addr">Manikpara<br>Jhargram, West Bengal 721514</p>
+              <p class="addr">Manikpara<br>Jhargram, West Bengal 721513</p>
               <div class="acts">
-                <a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=Manikpara,+Jhargram,+West+Bengal+721514" target="_blank" rel="noopener noreferrer">Directions</a>
-                <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Reception+of+Monalisa+and+Pabitra&amp;dates=20270223T190000/20270223T223000&amp;ctz=Asia/Kolkata&amp;details=Join+us+in+celebrating+the+reception+of+Monalisa+and+Pabitra.&amp;location=Manikpara,+Jhargram,+West+Bengal+721514" target="_blank" rel="noopener noreferrer">Add to calendar</a>
+                <a class="btn solid" href="https://maps.app.goo.gl/9AJxJsPZNxhtKpj68" target="_blank" rel="noopener noreferrer">Directions</a>
+                <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Reception+of+Monalisa+and+Pabitra&amp;dates=20270223T190000/20270223T223000&amp;ctz=Asia/Kolkata&amp;details=Join+us+in+celebrating+the+reception+of+Monalisa+and+Pabitra+at+Manikpara,+Jhargram,+West+Bengal+721513.&amp;location=https://maps.app.goo.gl/9AJxJsPZNxhtKpj68" target="_blank" rel="noopener noreferrer">Add to calendar</a>
               </div>
             </div>
             <div class="paar" aria-hidden="true"></div>
@@ -1570,9 +1570,8 @@
       window.addEventListener("scroll", updateVines, { passive: true });
       window.addEventListener("resize", updateVines);
 
-      /* 4. Bengali Shehnai Background Music (Web Audio Raag Bilawal/Pahadi + optional custom MP3) */
-      // To use your own recorded Bengali shehnai MP3, place it beside index.html and set e.g. "shehnai.mp3".
-      const CUSTOM_AUDIO_SRC = "";
+      /* 4. Background Shehnai Music (uses local audio file; falls back to Web Audio synth if unavailable) */
+      const CUSTOM_AUDIO_SRC = "20261220_161638.m4a";
       const musicBtn = document.getElementById("musicBtn");
 
       const shehnaiPlayer = (function () {
@@ -1585,6 +1584,17 @@
         let phraseTimer = null;
         let phraseIndex = 0;
         let customAudio = null;
+        let customFailed = false;
+
+        if (CUSTOM_AUDIO_SRC) {
+          customAudio = new Audio(CUSTOM_AUDIO_SRC);
+          customAudio.loop = true;
+          customAudio.preload = "auto";
+          customAudio.volume = 0.85;
+          customAudio.addEventListener("error", function () {
+            customFailed = true;
+          });
+        }
 
         // Warm D-major auspicious wedding raga notes (Sa = D4 = 293.66 Hz)
         const N = {
@@ -1838,21 +1848,22 @@
           setUI(false);
         }
 
+        function playCustom() {
+          customAudio.play().then(function () {
+            setUI(true);
+          }).catch(function (err) {
+            if (err && (err.name === "AbortError" || err.name === "NotAllowedError")) return;
+            customFailed = true;
+            startSynth();
+          });
+        }
+
         function start() {
           started = true;
           userMuted = false;
 
-          if (CUSTOM_AUDIO_SRC) {
-            if (!customAudio) {
-              customAudio = new Audio(CUSTOM_AUDIO_SRC);
-              customAudio.loop = true;
-              customAudio.volume = 0.65;
-            }
-            customAudio.play().then(function () {
-              setUI(true);
-            }).catch(function () {
-              startSynth();
-            });
+          if (customAudio && !customFailed) {
+            playCustom();
             return;
           }
 
@@ -1874,12 +1885,8 @@
             }
           } else {
             userMuted = false;
-            if (customAudio) {
-              customAudio.play().then(function () {
-                setUI(true);
-              }).catch(function () {
-                startSynth();
-              });
+            if (customAudio && !customFailed) {
+              playCustom();
             } else {
               startSynth();
             }
@@ -1895,8 +1902,8 @@
               pauseSynth();
             }
           } else {
-            if (customAudio) {
-              customAudio.play().then(function () { setUI(true); }).catch(function () {});
+            if (customAudio && !customFailed) {
+              playCustom();
             } else {
               startSynth();
             }
