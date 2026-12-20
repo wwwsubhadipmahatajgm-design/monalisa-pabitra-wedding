@@ -8,9 +8,15 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wedding Invitation — Monalisa &amp; Pabitra">
   <meta property="og:description" content="Join us to celebrate the wedding of Monalisa Mahata &amp; Pabitra Mahato on 22 February 2027 at Meghdoot Lodge, Jhargram, and reception on 23 February 2027 at Manikpara, Jhargram.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wedding Invitation — Monalisa &amp; Pabitra, 22 &amp; 23 February 2027, Jhargram, West Bengal">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Wedding Invitation — Monalisa &amp; Pabitra">
   <meta name="twitter:description" content="Wedding: 22 Feb 2027 · Meghdoot Lodge, Jhargram | Reception: 23 Feb 2027 · Manikpara, Jhargram.">
+  <meta name="twitter:image" content="preview.jpg">
   <title>Wedding Invitation - Monalisa &amp; Pabitra</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237a1522' stroke='%23d8b062' stroke-width='4'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23f6e6c3' font-family='Georgia,serif' font-size='22'%3EM%26amp%3BP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,11 +141,15 @@
     .cover-in {
       position: relative;
       z-index: 2;
+      width: 100%;
+      max-width: 100vw;
       padding: 2rem 1.5rem;
       color: #f6e6c3;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      text-align: center;
       gap: 1.15rem;
       transition: opacity .85s ease, transform .95s ease;
     }
@@ -161,10 +171,14 @@
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #ecc97c, #a67c2e 72%, #855f1d);
       color: #470a14;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      text-align: center;
       font-size: 2rem;
       letter-spacing: -.03em;
+      flex-shrink: 0;
       box-shadow:
         0 10px 28px rgba(0, 0, 0, .42),
         inset 0 0 0 5px rgba(71, 10, 20, .28),
@@ -344,17 +358,28 @@
     .mandala-wrap {
       position: absolute;
       inset: 0;
-      display: grid;
-      place-items: center;
+      overflow: hidden;
       pointer-events: none;
       z-index: 1;
     }
 
     .mandala {
-      width: min(135vw, 820px);
-      height: min(135vw, 820px);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(108vw, 820px);
+      height: min(108vw, 820px);
       opacity: .55;
+      transform: translate(-50%, -50%) rotate(0deg);
+      transform-origin: center center;
       animation: spinSlow 200s linear infinite;
+    }
+
+    @media (max-width: 600px) {
+      .mandala {
+        width: min(96vw, 440px);
+        height: min(96vw, 440px);
+      }
     }
 
     .mandala .md {
@@ -382,14 +407,14 @@
     }
 
     @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
     }
 
     .hc {
       position: relative;
       z-index: 3;
-      padding: 5.5rem 2.2rem 3.5rem;
+      padding: 4.6rem 2rem 3.8rem;
       max-width: 780px;
       width: 100%;
     }
