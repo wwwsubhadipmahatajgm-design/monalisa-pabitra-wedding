@@ -29,7 +29,7 @@ A traditional **pure Bengali** digital wedding invitation website crafted for **
 - **Arch Event & Venue Cards**: Two Bengali arch-topped cards with working **পথনির্দেশ** (Google Maps) and **ক্যালেন্ডারে যোগ করুন** (Google Calendar) buttons.
 - **Animated Rituals & 3D Diorama Stage**:
   - 5 custom animated SVG ritual medallions (`বরণ`, `শুভদৃষ্টি`, `মালাবদল`, `সম্প্রদান ও সাতপাক`, `সিঁদুর দান`).
-  - A **3D dynamic cartoon ritual stage** with live pointer/touch tilt parallax, ambient camera sway, lighting sheen, 3D elliptical *Saat Paak* orbit around the *Hom* fire, and a minimalist 5-dot arrow progress track cycling through all 5 rituals automatically (or by tapping any dot).
+  - A **3D dynamic Kalighat-pat / Bengali folk-art ritual storyteller** inside a scalloped white *alpana* arch with swaying yellow marigold garland and green *kolagach* (banana tree), full-body side-profile bride and groom acting out all 5 rituals dynamically, live pointer/touch tilt parallax, lighting sheen, 3D elliptical *Saat Paak* orbit, and a minimalist 5-dot arrow track (no explicit step text).
 - **Live Bengali Countdown**: Real-time countdown to `22 February 2027, 11:51 PM IST` rendered in Bengali numerals (`০–৯`).
 - **Tagore Wedding Song**: Features Rabindranath Tagore's *‘দুইটি হৃদয়ে একটি আসন’*.
 - **Interactive Effects**:

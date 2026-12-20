@@ -1190,6 +1190,27 @@
       color: var(--gold);
     }
 
+    .patra-prose {
+      max-width: 620px;
+      margin: 1.5rem auto 1.8rem;
+      padding: 1.25rem 1.4rem;
+      border-top: 1px dashed var(--line);
+      border-bottom: 1px dashed var(--line);
+      color: var(--red);
+      font-size: clamp(1rem, 2.9vw, 1.12rem);
+      line-height: 1.95;
+      text-align: center;
+    }
+
+    .patra-prose p + p {
+      margin-top: .85rem;
+    }
+
+    .patra-prose strong {
+      font-weight: 700;
+      color: var(--red);
+    }
+
     .fam-note .en {
       color: var(--mut);
       margin-top: .65rem;
@@ -1801,10 +1822,9 @@
       max-width: 470px;
       margin: 0 auto 1rem;
       border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 50% 35%, rgba(255, 252, 246, .95) 0%, var(--bg2) 55%, rgba(226, 200, 152, .38) 100%);
-      border: 1.5px solid rgba(216, 176, 98, .65);
-      padding: .65rem .65rem 0;
+      background: #9b7c5e;
+      border: 2px solid rgba(216, 176, 98, .75);
+      padding: 0;
       transform-style: preserve-3d;
       --rx: 4deg;
       --ry: 0deg;
@@ -1812,10 +1832,9 @@
       --gy: 35%;
       transform: rotateX(var(--rx)) rotateY(var(--ry));
       box-shadow:
-        0 22px 44px -12px rgba(51, 34, 30, .2),
-        0 10px 18px -8px rgba(163, 22, 42, .12),
-        inset 0 1px 0 rgba(255, 255, 255, .85),
-        inset 0 -8px 20px rgba(166, 124, 46, .12);
+        0 24px 46px -12px rgba(51, 34, 30, .28),
+        0 10px 18px -8px rgba(163, 22, 42, .16),
+        inset 0 1px 0 rgba(255, 255, 255, .45);
       transition: transform .18s ease-out, box-shadow .35s ease;
       overflow: hidden;
       animation: rsCamera3D 9s ease-in-out infinite;
@@ -1923,7 +1942,7 @@
     .rs-arrow-wrap {
       position: relative;
       max-width: 340px;
-      padding: 0;
+      padding: 0 18px 0 0;
       margin: 1rem auto 0;
       height: 24px;
       display: flex;
@@ -1932,7 +1951,7 @@
 
     .rs-line-bg {
       position: absolute;
-      left: 10%;
+      left: 11px;
       right: 10px;
       top: 50%;
       transform: translateY(-50%);
@@ -1944,14 +1963,14 @@
 
     .rs-line-fill {
       position: absolute;
-      left: 10%;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
       height: 2.5px;
       width: 0%;
       border-radius: 2px;
       background: linear-gradient(90deg, #d8b062, #a3162a);
-      transition: width .75s cubic-bezier(.22, .61, .36, 1);
+      transition: width .65s cubic-bezier(.22, .61, .36, 1);
       z-index: 1;
     }
 
@@ -1976,8 +1995,9 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       padding: 0;
       margin: 0;
       list-style: none;
@@ -2032,8 +2052,8 @@
 
     /* Step 0: Boron (বরণ) — Baran dala sways in greeting toward groom */
     .ritual-board[data-step="0"] .rs-prop-boron { opacity: 1; }
-    .ritual-board[data-step="0"] .rs-char-bride { transform: translateX(-14px); }
-    .ritual-board[data-step="0"] .rs-char-groom { transform: translateX(10px); }
+    .ritual-board[data-step="0"] .rs-char-groom { transform: translateX(-4px); }
+    .ritual-board[data-step="0"] .rs-char-bride { transform: translateX(6px); }
     .ritual-board[data-step="0"] .rs-dala-move {
       animation: rsDalaWelcome 2.1s ease-in-out infinite;
     }
@@ -2073,23 +2093,42 @@
       100% { opacity: 0; transform: translateY(-24px) scale(1.1); }
     }
 
-    /* Step 2: Mala Bodol (মালাবদল) — Both exchange marigold garlands */
+    .rs-folk-garland {
+      transform-origin: 0 0;
+      animation: ladiSway 5.6s ease-in-out infinite;
+    }
+
+    .rs-folk-banana {
+      transform-origin: 315px 255px;
+      animation: bananaSway 6.4s ease-in-out infinite;
+    }
+
+    @keyframes bananaSway {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.4deg); }
+    }
+
+    /* Step 2: Mala Bodol — folk jasmine garlands swaying/exchanging cleanly */
     .ritual-board[data-step="2"] .rs-prop-mala { opacity: 1; }
-    .ritual-board[data-step="2"] .rs-char-bride { transform: translateX(8px); }
-    .ritual-board[data-step="2"] .rs-char-groom { transform: translateX(-8px); }
+    .ritual-board[data-step="2"] .rs-char-bride { transform: translateX(-6px); }
+    .ritual-board[data-step="2"] .rs-char-groom { transform: translateX(6px); }
     .ritual-board[data-step="2"] .rs-mala-arc-l {
-      animation: rsMalaExchangeL 2.2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: rsFolkMalaL 2.2s ease-in-out infinite;
     }
     .ritual-board[data-step="2"] .rs-mala-arc-r {
-      animation: rsMalaExchangeR 2.2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: rsFolkMalaR 2.2s ease-in-out infinite;
     }
-    @keyframes rsMalaExchangeL {
-      0%, 100% { transform: translate(0, 6px) scale(.92); }
-      50% { transform: translate(56px, -10px) scale(1.02); }
+    @keyframes rsFolkMalaL {
+      0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+      50% { transform: translate(16px, -18px) rotate(10deg); }
     }
-    @keyframes rsMalaExchangeR {
-      0%, 100% { transform: translate(0, 6px) scale(.92); }
-      50% { transform: translate(-56px, -10px) scale(1.02); }
+    @keyframes rsFolkMalaR {
+      0%, 100% { transform: translate(0, 0) rotate(3deg); }
+      50% { transform: translate(-16px, -18px) rotate(-10deg); }
     }
 
     /* 3D depth separation on cartoon characters & foreground props */
@@ -2105,34 +2144,34 @@
 
     /* Step 3: Sampradan & Saat Paak (সাতপাক) — True 3D perspective ellipse around Hom fire */
     .ritual-board[data-step="3"] .rs-prop-hom { opacity: 1; }
-    .ritual-board[data-step="3"] .rs-char-bride {
-      animation: rsWalkBride 3.4s ease-in-out infinite;
-    }
     .ritual-board[data-step="3"] .rs-char-groom {
       animation: rsWalkGroom 3.4s ease-in-out infinite;
+    }
+    .ritual-board[data-step="3"] .rs-char-bride {
+      animation: rsWalkBride 3.4s ease-in-out infinite;
     }
     .ritual-board[data-step="3"] .rs-hom-flames {
       transform-box: fill-box;
       transform-origin: center bottom;
       animation: flameFlicker 1.05s ease-in-out infinite alternate;
     }
-    @keyframes rsWalkBride {
-      0%, 100% { transform: translate(-28px, 0) scale(1) rotateY(8deg); }
-      25% { transform: translate(0, -14px) scale(.86) rotateY(0deg); }
-      50% { transform: translate(28px, 0) scale(1) rotateY(-8deg); }
-      75% { transform: translate(0, 8px) scale(1.12) rotateY(0deg); }
-    }
     @keyframes rsWalkGroom {
-      0%, 100% { transform: translate(28px, 0) scale(1) rotateY(-8deg); }
-      25% { transform: translate(0, 8px) scale(1.12) rotateY(0deg); }
-      50% { transform: translate(-28px, 0) scale(1) rotateY(8deg); }
-      75% { transform: translate(0, -14px) scale(.86) rotateY(0deg); }
+      0%, 100% { transform: translate(-6px, 0) scale(.96); }
+      25% { transform: translate(36px, -10px) scale(.86); }
+      50% { transform: translate(74px, 0) scale(.96); }
+      75% { transform: translate(36px, 6px) scale(1.06); }
+    }
+    @keyframes rsWalkBride {
+      0%, 100% { transform: translate(6px, 0) scale(.96); }
+      25% { transform: translate(-36px, 6px) scale(1.06); }
+      50% { transform: translate(-74px, 0) scale(.96); }
+      75% { transform: translate(-36px, -10px) scale(.86); }
     }
 
-    /* Step 4: Sindoor Daan (সিঁদুর দান) — Groom places vermilion blessing on bride's forehead */
+    /* Step 4: Sindoor Daan (সিঁদুর দান) — Groom leans toward Bride placing vermilion blessing */
     .ritual-board[data-step="4"] .rs-prop-sindoor { opacity: 1; }
-    .ritual-board[data-step="4"] .rs-char-bride { transform: translateX(18px); }
-    .ritual-board[data-step="4"] .rs-char-groom { transform: translateX(-20px); }
+    .ritual-board[data-step="4"] .rs-char-groom { transform: translateX(12px); }
+    .ritual-board[data-step="4"] .rs-char-bride { transform: translateX(-12px); }
     .ritual-board[data-step="4"] .rs-sindoor-arc {
       animation: rsSindoorApply 2.4s ease-in-out infinite;
     }
@@ -2140,8 +2179,8 @@
       animation: rsHeartsRise 2.2s ease-in-out infinite;
     }
     @keyframes rsSindoorApply {
-      0%, 100% { transform: translate(16px, -6px) scale(.85); opacity: .75; }
-      50% { transform: translate(-18px, -1px) scale(1.12); opacity: 1; }
+      0%, 100% { transform: translate(-12px, 2px) scale(.88); opacity: .82; }
+      50% { transform: translate(8px, -1px) scale(1.12); opacity: 1; }
     }
 
     /* ================= Accessibility / Reduced Motion ================= */
@@ -2249,7 +2288,10 @@
       <div class="in rv">
         <div class="dv" data-k="1" aria-hidden="true"></div>
         <span class="lb">সাদর আমন্ত্রণ</span>
-        <h2>ঈশ্বর ও গুরুজনদের আশীর্বাদে, আগামী শুভক্ষণে সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করার জন্য আপনাকে আন্তরিকভাবে আমন্ত্রণ জানাচ্ছি</h2>
+        <div class="patra-prose" style="margin: .9rem auto 0;">
+          <p>বিধাতার ইচ্ছায় প্রজাপতি ঋষির আশীর্বাদে আগামী ৯ই ফাল্গুন ১৪৩৩ (ইং ২২শে ফেব্রুয়ারি ২০২৭) সোমবার প্রকৃতির সৃষ্টিলীলার অমোঘ নিয়মে বিবাহ নামক জাগতিক জড় বন্ধনে পরস্পর অনুষ্টুপ ছন্দে বাঁধা পড়তে চলেছে <strong>আয়ুষ্মতী “মোনালিসা”</strong> আর <strong>আয়ুষ্মান “পবিত্র”</strong>-এর অবুঝ দুটি সবুজ কোমল হৃদয়।</p>
+          <p>এই নবদম্পতির জীবন সন্ধিক্ষণের মিলনোৎসব মধুময় হয়ে উঠুক আপনার / আপনাদের উজ্জ্বল উপস্থিতিতে, প্রীতিভোজে অংশগ্রহণে আর আশীর্বাদের ঝর্নাধারায়।</p>
+        </div>
 
         <div class="pair">
           <div class="who bride">
@@ -2258,7 +2300,7 @@
             </div>
             <span class="rl">কনে</span>
             <h3>মোনালিসা মাহাত</h3>
-            <p class="meta">কন্যা:<br>শ্রী বরেন চন্দ্র মাহাত<br>ও শ্রীমতী পূর্ণিমা মাহাত</p>
+            <p class="meta">কন্যা:<br>শ্রী বরেন চন্দ্র মাহাত<br>শ্রীমতী পূর্ণিমা মাহাত</p>
           </div>
 
           <div class="amp" aria-hidden="true">ও</div>
@@ -2269,7 +2311,7 @@
             </div>
             <span class="rl">বর</span>
             <h3>পবিত্র মাহাত</h3>
-            <p class="meta">পুত্র:<br>শ্রী মানিক চন্দ্র মাহাত<br>ও শ্রীমতী কল্পনা মাহাত</p>
+            <p class="meta">পুত্র:<br>শ্রী মানিক চন্দ্র মাহাত<br>শ্রীমতী কল্পনা মাহাত</p>
           </div>
         </div>
 
@@ -2550,165 +2592,190 @@
           </li>
         </ol>
 
-        <!-- Dynamic Cartoon Bride & Groom Ritual Storyboard along Left-to-Right Arrow -->
+        <!-- Dynamic 3D Kalighat Folk-Art Bride & Groom Ritual Storyteller -->
         <div class="ritual-board" id="ritualBoard" data-step="0" aria-label="কার্টুন বর ও কনের বিবাহ রীতির ক্রম">
           <div class="rs-stage">
-            <svg viewBox="0 0 360 175" aria-hidden="true">
-              <!-- Festive Mandap Arch Backdrop -->
-              <path d="M22 162 L22 46 Q180 4 338 46 L338 162" fill="none" stroke="#d8b062" stroke-width="1.2" stroke-dasharray="4 5" opacity=".7"/>
-              <path d="M18 46 Q99 20 180 42 Q261 20 342 46" fill="none" stroke="#a67c2e" stroke-width="1.2" opacity=".7"/>
-              <g fill="#f2a41f" opacity=".9">
-                <circle cx="52" cy="34" r="3.2"/><circle cx="88" cy="28" r="3.2" fill="#d82c45"/>
-                <circle cx="128" cy="31" r="3.2"/><circle cx="180" cy="41" r="3.8" fill="#ffd36b"/>
-                <circle cx="232" cy="31" r="3.2"/><circle cx="272" cy="28" r="3.2" fill="#d82c45"/>
-                <circle cx="308" cy="34" r="3.2"/>
-              </g>
-              <!-- Soft Mandap Floor Rug -->
-              <ellipse cx="180" cy="158" rx="142" ry="11" fill="#f2e4ce" stroke="#d8b062" stroke-width="1" opacity=".8"/>
+            <svg viewBox="0 0 340 265" aria-hidden="true">
+              <!-- Warm Earthy Folk-Art Backdrop -->
+              <rect width="340" height="265" fill="#9f8161"/>
+              <!-- Richer interior arch shadow -->
+              <path d="M84 265 L84 82 Q84 22 170 22 Q256 22 256 82 L256 265 Z" fill="#7c6047"/>
+              <!-- Ground shadow beneath couple -->
+              <ellipse cx="170" cy="242" rx="74" ry="9" fill="#5e4632" opacity=".75"/>
 
-              <!-- Step 3 Prop: Sacred Hom Fire behind/between walking couple -->
+              <!-- Scalloped White Alpana Arch Doorway (Outer & Inner) -->
+              <path d="M76 265 L76 80 Q76 14 170 14 Q264 14 264 80 L264 265" fill="none" stroke="#fffdf7" stroke-width="5" stroke-linecap="round"/>
+              <path d="M88 265 L88 86 Q88 28 170 28 Q252 28 252 86 L252 265" fill="none" stroke="#fffdf7" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Decorative folk-art scallops along outer arch -->
+              <path d="M68 258 Q60 248 68 238 Q60 228 68 218 Q60 208 68 198 Q60 188 68 178 Q60 168 68 158 Q60 148 68 138 Q60 128 68 118 Q60 108 68 98 Q60 88 68 78 Q62 60 76 48 Q80 30 98 26 Q110 10 128 14 Q146 2 162 8 Q170 1 178 8 Q194 2 212 14 Q230 10 242 26 Q260 30 264 48 Q278 60 272 78 Q280 88 272 98 Q280 108 272 118 Q280 128 272 138 Q280 148 272 158 Q280 168 272 178 Q280 188 272 198 Q280 208 272 218 Q280 228 272 238 Q280 248 272 258" fill="none" stroke="#fffdf7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Left Hanging Marigold Garland (গাঁদা ফুলের মালা) -->
+              <g class="rs-folk-garland">
+                <path d="M36 0 Q42 74 0 116" fill="none" stroke="#f5a623" stroke-width="1.5"/>
+                <circle cx="37" cy="14" r="6" fill="#ffc400"/>
+                <circle cx="37" cy="34" r="6.2" fill="#f7a800"/>
+                <circle cx="35" cy="54" r="6" fill="#ffc400"/>
+                <circle cx="29" cy="74" r="6.2" fill="#f7a800"/>
+                <circle cx="20" cy="92" r="5.8" fill="#ffc400"/>
+                <circle cx="9" cy="108" r="5.5" fill="#f7a800"/>
+              </g>
+
+              <!-- Right Vibrant Bengali Kolagach (Banana Tree) -->
+              <g class="rs-folk-banana" stroke="#18220d" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M308 265 L312 104 L328 104 L334 265 Z" fill="#52c41a"/>
+                <path d="M316 265 L319 104" stroke="#8de843" stroke-width="2"/>
+                <path d="M312 138 Q280 114 272 90 Q296 92 315 124 Z" fill="#68d320"/>
+                <path d="M312 110 Q278 72 272 38 Q298 30 326 62 Q332 82 316 112 Z" fill="#7be02c"/>
+                <path d="M276 48 L314 96" stroke="#2c6b12" stroke-width="1.4"/>
+                <path d="M322 126 Q336 90 344 74 L344 128 Z" fill="#52c41a"/>
+              </g>
+
+              <!-- Step 3 Prop: Sacred Hom Fire glowing between couple during Saat Paak -->
               <g class="rs-prop rs-prop-hom">
-                <circle cx="180" cy="122" r="22" fill="#fde68a" opacity=".32"/>
+                <circle cx="170" cy="198" r="24" fill="#fde68a" opacity=".32"/>
                 <g class="rs-hom-flames">
-                  <path d="M180 96 C169 112 166 125 171 134 C174 140 186 140 189 134 C194 125 191 112 180 96 Z" fill="#ea580c"/>
-                  <path d="M180 107 C173 118 172 127 175 133 C177 137 183 137 185 133 C188 127 187 118 180 107 Z" fill="#facc15"/>
-                  <path d="M180 119 C177 125 177 130 180 133 C183 130 183 125 180 119 Z" fill="#fef9c3"/>
+                  <path d="M170 166 C158 184 155 198 160 208 C164 214 176 214 180 208 C185 198 182 184 170 166 Z" fill="#ea580c" stroke="#1b120e" stroke-width="1.2"/>
+                  <path d="M170 178 C163 190 162 199 165 206 C167 210 173 210 175 206 C178 199 177 190 170 178 Z" fill="#facc15"/>
+                  <path d="M170 190 C167 197 167 202 170 205 C173 202 173 197 170 190 Z" fill="#fef9c3"/>
                 </g>
-                <rect x="160" y="136" width="40" height="8" rx="2" fill="#9c4221" stroke="#6b2b14" stroke-width="1"/>
-                <rect x="165" y="144" width="30" height="7" rx="1.5" fill="#7c2d12"/>
+                <rect x="149" y="210" width="42" height="9" rx="2" fill="#9c4221" stroke="#1b120e" stroke-width="1.4"/>
+                <rect x="155" y="219" width="30" height="8" rx="1.5" fill="#7c2d12" stroke="#1b120e" stroke-width="1.3"/>
               </g>
 
-              <!-- Cute Cartoon BRIDE (left side) -->
-              <g class="rs-char-bride">
-                <!-- Hair & Jasmine Gajra -->
-                <circle cx="118" cy="83" r="19" fill="#2d1e1c"/>
-                <circle cx="101" cy="89" r="3.2" fill="#fffdf7" stroke="#d8c9a8" stroke-width=".6"/>
-                <circle cx="100" cy="83" r="3.2" fill="#fffdf7" stroke="#d8c9a8" stroke-width=".6"/>
-                <circle cx="103" cy="77" r="3" fill="#fffdf7" stroke="#d8c9a8" stroke-width=".6"/>
-                <!-- Crimson Benarasi Saree body -->
-                <path d="M98 153 C98 120 106 106 118 106 C130 106 138 120 138 153 Z" fill="#a3162a" stroke="#6e0e1c" stroke-width="1.2"/>
-                <path d="M101 118 Q118 134 137 142" fill="none" stroke="#f2cf84" stroke-width="2.4"/>
-                <path d="M102 150 L134 150" stroke="#f2cf84" stroke-width="2.2"/>
+              <!-- Full-Body Side-Profile Kalighat GROOM (Left, facing Right) -->
+              <g class="rs-char-groom" stroke="#1b120e" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+                <!-- Bare feet -->
+                <path d="M126 232 L126 240 L144 240 Q144 235 135 232 Z" fill="#f1c293"/>
+                <!-- Pleated White Dhoti with Red Border -->
+                <path d="M111 162 L152 162 L159 230 Q140 236 113 230 Z" fill="#fffdf8"/>
+                <path d="M114 226 Q138 232 158 225 L159 230 Q140 236 113 230 Z" fill="#dc1d2d"/>
+                <path d="M124 166 Q128 198 122 225 M138 166 Q142 198 136 226 M147 166 Q151 196 146 225" fill="none" stroke="#1b120e" stroke-width="1"/>
+                <!-- Warm Peach/Gold Folk Panjabi -->
+                <path d="M113 110 L148 110 L152 174 Q134 180 107 170 Z" fill="#f5c6a0"/>
+                <path d="M107 166 Q134 176 152 170" fill="none" stroke="#7c3e26" stroke-width="1.4" stroke-dasharray="2 2"/>
+                <!-- Yellow Uttariya Shawl -->
+                <path d="M115 110 Q132 126 151 124 L149 135 Q128 138 110 120 Z" fill="#f4df86"/>
+                <!-- Raised Arm holding garland forward -->
+                <path d="M132 122 L149 144 L161 142" fill="none" stroke="#f5c6a0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M132 122 L149 144 L161 142" fill="none" stroke="#1b120e" stroke-width="1.4"/>
+                <!-- Hand -->
+                <circle cx="161" cy="142" r="4.5" fill="#f1c293"/>
+                <!-- Neck -->
+                <rect x="128" y="102" width="11" height="10" fill="#f1c293"/>
+                <!-- Side-profile Head & Hair -->
+                <ellipse cx="133" cy="87" rx="18" ry="19" fill="#f1c293"/>
+                <path d="M114 87 Q114 66 135 67 Q145 68 148 76 Q140 72 130 76 Q124 81 124 91 Q117 95 114 87 Z" fill="#181210"/>
+                <!-- Classic Kalighat Almond Eye & Brow -->
+                <path d="M134 81 Q142 77 150 81" fill="none" stroke="#1b120e" stroke-width="1.8"/>
+                <path d="M134 85 Q142 82 149 85 Q142 90 134 85 Z" fill="#fff"/>
+                <circle cx="144" cy="85.5" r="2.2" fill="#181210"/>
+                <!-- Classic Bengali Curled Moustache & Smile -->
+                <path d="M140 94 Q146 91 151 95 Q146 95 140 94 Z" fill="#181210"/>
+                <path d="M141 99 Q145 101 148 98" fill="none" stroke="#7c2820" stroke-width="1.3"/>
+                <!-- Tall White Shola Topor -->
+                <path d="M116 70 Q133 60 148 70 L142 48 Q132 22 124 48 Z" fill="#fffdf7"/>
+                <path d="M120 62 Q132 58 144 62 M123 50 Q132 47 141 50 M126 39 Q132 37 138 39" fill="none" stroke="#8e887f" stroke-width="1"/>
+                <circle cx="132" cy="34" r="3" fill="#fffdf7"/>
+                <!-- White side ear puff -->
+                <circle cx="122" cy="92" r="5" fill="#fffdf7" stroke="#c8c2b8" stroke-width="1"/>
+              </g>
+
+              <!-- Full-Body Side-Profile Kalighat BRIDE (Right, facing Left) -->
+              <g class="rs-char-bride" stroke="#1b120e" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+                <!-- Bare feet -->
+                <path d="M196 234 L214 234 Q212 241 196 240 Z" fill="#f1c293"/>
+                <!-- Flowing Crimson-Magenta Saree with Bright Green Border -->
+                <path d="M189 156 L221 156 L246 218 Q228 232 214 232 L189 233 Q186 196 189 156 Z" fill="#e61c52"/>
+                <path d="M189 224 L215 224 L214 233 L189 233 Z" fill="#32cc2c"/>
+                <path d="M221 156 L246 218 Q236 226 228 228 L208 176 Z" fill="#32cc2c" opacity=".88"/>
+                <!-- Delicate gold zari dots on saree -->
+                <circle cx="201" cy="184" r="1.4" fill="#ffe082" stroke="none"/>
+                <circle cx="209" cy="198" r="1.4" fill="#ffe082" stroke="none"/>
+                <circle cx="197" cy="206" r="1.4" fill="#ffe082" stroke="none"/>
+                <circle cx="212" cy="214" r="1.4" fill="#ffe082" stroke="none"/>
+                <!-- Green Puffed Blouse & Bodice -->
+                <path d="M191 112 L219 112 L222 156 L189 156 Z" fill="#e61c52"/>
+                <path d="M196 112 Q212 108 224 124 L210 132 Q196 128 196 112 Z" fill="#32cc2c"/>
                 <!-- Gold necklace -->
-                <path d="M111 107 Q118 115 125 107" fill="none" stroke="#ecc97c" stroke-width="2"/>
-                <!-- Neck & Face -->
-                <rect x="114" y="100" width="8" height="8" rx="3" fill="#f3c6a8"/>
-                <ellipse cx="118" cy="86" rx="15" ry="16" fill="#f7cfb4"/>
-                <!-- Rosy cheeks -->
-                <circle cx="108" cy="90" r="3.2" fill="#f4979c" opacity=".55"/>
-                <circle cx="128" cy="90" r="3.2" fill="#f4979c" opacity=".55"/>
-                <!-- Eyes & smile -->
-                <circle cx="112.5" cy="85.5" r="2.2" fill="#2d1e1c"/>
-                <circle cx="123.5" cy="85.5" r="2.2" fill="#2d1e1c"/>
-                <circle cx="113.2" cy="84.8" r=".7" fill="#fff"/>
-                <circle cx="124.2" cy="84.8" r=".7" fill="#fff"/>
-                <path d="M114 93 Q118 96.5 122 93" fill="none" stroke="#a3162a" stroke-width="1.3" stroke-linecap="round"/>
-                <!-- Red Bindi & Chandan dots -->
-                <circle cx="118" cy="79.5" r="1.8" fill="#c9182b"/>
-                <circle cx="113" cy="78.5" r=".9" fill="#fff8ea"/>
-                <circle cx="123" cy="78.5" r=".9" fill="#fff8ea"/>
-                <!-- Hair parting -->
-                <path d="M103 82 Q111 71 118 72 Q125 71 133 82 Q127 76 118 76 Q109 76 103 82 Z" fill="#2d1e1c"/>
-                <!-- White Bengali Shola Mukut -->
-                <path d="M104 75 Q118 52 132 75 Q124 71 118 72 Q112 71 104 75 Z" fill="#fffdf7" stroke="#c8b99c" stroke-width="1"/>
-                <path d="M115 62 L118 52 L121 62 Z" fill="#fffdf7" stroke="#d8b062" stroke-width=".9"/>
-                <circle cx="118" cy="67" r="2" fill="#d82c45"/>
-                <!-- Gold Jhumkas -->
-                <circle cx="102.5" cy="91" r="2.1" fill="#ecc97c"/>
-                <circle cx="133.5" cy="91" r="2.1" fill="#ecc97c"/>
-              </g>
-
-              <!-- Cute Cartoon GROOM (right side) -->
-              <g class="rs-char-groom">
-                <!-- Ivory Silk Panjabi body -->
-                <path d="M222 153 C222 119 230 105 242 105 C254 105 262 119 262 153 Z" fill="#fffaf0" stroke="#c9b48a" stroke-width="1.2"/>
-                <!-- Crimson-Gold Uttariya shawl -->
-                <path d="M227 107 L251 153 L260 153 L236 106 Z" fill="#a3162a"/>
-                <path d="M229 107 L253 153" stroke="#f2cf84" stroke-width="1.4"/>
-                <!-- Neck & Face -->
-                <rect x="238" y="99" width="8" height="8" rx="3" fill="#efc0a0"/>
-                <ellipse cx="242" cy="85" rx="15.5" ry="16" fill="#f3c6a8"/>
-                <!-- Rosy cheeks -->
-                <circle cx="232" cy="89" r="3.2" fill="#f0928d" opacity=".48"/>
-                <circle cx="252" cy="89" r="3.2" fill="#f0928d" opacity=".48"/>
-                <!-- Eyes & joyful smile -->
-                <circle cx="236.5" cy="84.5" r="2.2" fill="#2d1e1c"/>
-                <circle cx="247.5" cy="84.5" r="2.2" fill="#2d1e1c"/>
-                <circle cx="237.2" cy="83.8" r=".7" fill="#fff"/>
-                <circle cx="248.2" cy="83.8" r=".7" fill="#fff"/>
-                <path d="M237 92 Q242 96 247 92" fill="none" stroke="#853528" stroke-width="1.3" stroke-linecap="round"/>
-                <!-- Hair & Chandan dots -->
-                <path d="M227 81 Q242 71 257 81 Q254 71 242 71 Q230 71 227 81 Z" fill="#2b1c1a"/>
-                <circle cx="242" cy="78.5" r="1.1" fill="#fff8ea"/>
-                <circle cx="237" cy="78.8" r=".8" fill="#fff8ea"/>
-                <circle cx="247" cy="78.8" r=".8" fill="#fff8ea"/>
-                <!-- White Bengali Shola Topor -->
-                <path d="M226 75 Q242 63 258 75 L254 66 Q242 54 230 66 Z" fill="#fffdf7" stroke="#c8b99c" stroke-width="1"/>
-                <path d="M233 63 L242 36 L251 63 Z" fill="#fffdf7" stroke="#c8b99c" stroke-width="1"/>
-                <ellipse cx="242" cy="63" rx="10" ry="2.2" fill="#f7f1e3" stroke="#d8b062" stroke-width=".8"/>
-                <circle cx="242" cy="36" r="2" fill="#d8b062"/>
+                <path d="M193 114 Q204 125 214 114" fill="none" stroke="#ffd24d" stroke-width="2.2"/>
+                <!-- Raised Arm holding garland forward -->
+                <path d="M207 125 L192 146 L179 143" fill="none" stroke="#f1c293" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M207 125 L192 146 L179 143" fill="none" stroke="#1b120e" stroke-width="1.35"/>
+                <!-- Shankha-Pola bangles -->
+                <path d="M185 138 L187 148" stroke="#fff" stroke-width="2.4"/>
+                <path d="M182 138 L184 148" stroke="#d81b2f" stroke-width="1.8"/>
+                <!-- Hand -->
+                <circle cx="178" cy="143" r="4.2" fill="#f1c293"/>
+                <!-- Neck -->
+                <rect x="199" y="103" width="9" height="10" fill="#f1c293"/>
+                <!-- Side-profile Head, Bun & Jasmine Gajra -->
+                <circle cx="222" cy="96" r="10.5" fill="#181210"/>
+                <circle cx="218" cy="91" r="2.8" fill="#fffdf7" stroke="#c8c2b8" stroke-width=".7"/>
+                <circle cx="216" cy="96" r="2.8" fill="#fffdf7" stroke="#c8c2b8" stroke-width=".7"/>
+                <circle cx="218" cy="101" r="2.8" fill="#fffdf7" stroke="#c8c2b8" stroke-width=".7"/>
+                <ellipse cx="204" cy="88" rx="16.5" ry="18" fill="#f4c89d"/>
+                <path d="M220 88 Q221 67 201 69 Q193 70 190 78 Q199 74 206 79 Q214 85 213 96 Q220 96 220 88 Z" fill="#181210"/>
+                <!-- Kalighat Almond Eye, Bindi & Rosy Cheek -->
+                <path d="M189 83 Q197 79 204 83" fill="none" stroke="#1b120e" stroke-width="1.6"/>
+                <path d="M189 86.5 Q197 83.5 203 86.5 Q196 91 189 86.5 Z" fill="#fff"/>
+                <circle cx="193.5" cy="87" r="2.1" fill="#181210"/>
+                <circle cx="195.5" cy="93.5" r="3.6" fill="#f48fb1" opacity=".52" stroke="none"/>
+                <circle cx="191.5" cy="79.5" r="1.8" fill="#d81b2f" stroke="none"/>
+                <path d="M190 98 Q194 100.5 198 98" fill="none" stroke="#a3162a" stroke-width="1.2"/>
+                <!-- Gold Jhumka -->
+                <circle cx="211" cy="97" r="2.8" fill="#ffd24d"/>
+                <!-- Ornate White Shola Mukut with Crimson Plume -->
+                <path d="M193 72 Q204 52 218 76 Q209 69 202 72 Q196 71 193 72 Z" fill="#fffdf7"/>
+                <path d="M201 62 L205 42 L209 62 Z" fill="#fffdf7"/>
+                <path d="M203 42 Q205 34 210 38 Q208 44 203 42 Z" fill="#f48fb1" stroke="#b91c3a" stroke-width=".9"/>
               </g>
 
               <!-- Step 0 Prop: Swinging Baran Dala welcoming Groom -->
               <g class="rs-prop rs-prop-boron">
                 <g class="rs-dala-move">
-                  <ellipse cx="182" cy="116" rx="22" ry="7.5" fill="#d9b265" stroke="#8f6620" stroke-width="1.2"/>
-                  <ellipse cx="182" cy="114.5" rx="18" ry="5" fill="#f3dfb0"/>
-                  <path d="M174 113 C178 111 186 111 190 113 C189 117 185.5 119 182 119 C178.5 119 175 117 174 113 Z" fill="#a33322"/>
-                  <path d="M182 99 C178 104 178 109 182 112 C186 109 186 104 182 99 Z" fill="#f59e0b"/>
-                  <circle cx="182" cy="107" r="2.2" fill="#fef08a"/>
-                  <circle cx="170" cy="115" r="2" fill="#d82c45"/>
-                  <circle cx="194" cy="115" r="2" fill="#f2a41f"/>
+                  <ellipse cx="170" cy="148" rx="22" ry="7.5" fill="#e6b85c" stroke="#1b120e" stroke-width="1.3"/>
+                  <ellipse cx="170" cy="146.5" rx="17" ry="4.8" fill="#f7e5b5"/>
+                  <path d="M162 145 C166 143 174 143 178 145 C177 149 173.5 151 170 151 C166.5 151 163 149 162 145 Z" fill="#a33322" stroke="#1b120e" stroke-width=".9"/>
+                  <path d="M170 130 C166 136 166 141 170 144 C174 141 174 136 170 130 Z" fill="#f59e0b"/>
+                  <circle cx="170" cy="139" r="2.2" fill="#fef08a"/>
                 </g>
               </g>
 
               <!-- Step 1 Prop: Paan Pata parting over Bride's face + floating hearts -->
               <g class="rs-prop rs-prop-drishti">
                 <g class="rs-leaf-l">
-                  <path d="M114 98 C101 90 99 74 110 64 C115 73 117 86 114 98 Z" fill="#3f8a4b" stroke="#285f31" stroke-width="1.1"/>
-                  <path d="M114 95 Q110 80 110 66" fill="none" stroke="#a9d4a6" stroke-width=".9"/>
+                  <path d="M198 100 C185 92 183 76 194 66 C199 75 201 88 198 100 Z" fill="#3f8a4b" stroke="#1b120e" stroke-width="1.2"/>
                 </g>
                 <g class="rs-leaf-r">
-                  <path d="M116 98 C129 90 131 74 120 64 C115 73 113 86 116 98 Z" fill="#4f9b58" stroke="#285f31" stroke-width="1.1"/>
-                  <path d="M116 95 Q120 80 120 66" fill="none" stroke="#b9dfc0" stroke-width=".9"/>
+                  <path d="M201 100 C214 92 216 76 205 66 C200 75 198 88 201 100 Z" fill="#52c41a" stroke="#1b120e" stroke-width="1.2"/>
                 </g>
-                <g class="rs-hearts" fill="#d82c45">
-                  <path d="M178 72 C173 67 173 62 176 62 C177.2 62 178 63 178 64 C178 63 178.8 62 180 62 C183 62 183 67 178 72 Z"/>
-                  <path d="M192 60 C188.5 56.5 188.5 53 190.5 53 C191.3 53 192 53.7 192 54.4 C192 53.7 192.7 53 193.5 53 C195.5 53 195.5 56.5 192 60 Z" fill="#e87898"/>
+                <g class="rs-hearts" fill="#e61c52">
+                  <path d="M168 78 C162 72 162 66 165.5 66 C167 66 168 67.2 168 68.4 C168 67.2 169 66 170.5 66 C174 66 174 72 168 78 Z"/>
+                  <path d="M180 62 C176 58 176 54 178.5 54 C179.4 54 180 54.8 180 55.6 C180 54.8 180.6 54 181.5 54 C184 54 184 58 180 62 Z" fill="#ffd36b"/>
                 </g>
               </g>
 
-              <!-- Step 2 Prop: Rising & swapping garlands -->
+              <!-- Step 2 Prop: Long White Folk Jasmine Garlands (matching reference!) -->
               <g class="rs-prop rs-prop-mala">
                 <g class="rs-mala-arc-l">
-                  <path d="M136 105 Q150 126 164 105" fill="none" stroke="#a67c2e" stroke-width="1.2"/>
-                  <circle cx="139" cy="110" r="3.4" fill="#f2a41f"/>
-                  <circle cx="144" cy="115" r="3.4" fill="#d82c45"/>
-                  <circle cx="150" cy="117" r="3.6" fill="#f2a41f"/>
-                  <circle cx="156" cy="115" r="3.4" fill="#d82c45"/>
-                  <circle cx="161" cy="110" r="3.4" fill="#f2a41f"/>
+                  <path d="M159 144 C155 162 155 184 160 190 C165 184 165 162 161 144 Z" fill="#fffdf7" stroke="#1b120e" stroke-width="1.4"/>
+                  <circle cx="160" cy="189" r="3" fill="#ffd36b" stroke="#1b120e" stroke-width=".9"/>
                 </g>
                 <g class="rs-mala-arc-r">
-                  <path d="M196 105 Q210 126 224 105" fill="none" stroke="#a67c2e" stroke-width="1.2"/>
-                  <circle cx="199" cy="110" r="3.4" fill="#d82c45"/>
-                  <circle cx="204" cy="115" r="3.4" fill="#f2a3b6"/>
-                  <circle cx="210" cy="117" r="3.6" fill="#d82c45"/>
-                  <circle cx="216" cy="115" r="3.4" fill="#f2a3b6"/>
-                  <circle cx="221" cy="110" r="3.4" fill="#d82c45"/>
+                  <path d="M177 144 C173 162 173 184 178 190 C183 184 183 162 179 144 Z" fill="#fffdf7" stroke="#1b120e" stroke-width="1.4"/>
+                  <circle cx="178" cy="189" r="3" fill="#ffd36b" stroke="#1b120e" stroke-width=".9"/>
                 </g>
               </g>
 
               <!-- Step 4 Prop: Glowing vermilion drop moving to Bride's forehead + sparkles -->
               <g class="rs-prop rs-prop-sindoor">
                 <g class="rs-sindoor-arc">
-                  <circle cx="162" cy="79" r="7" fill="#fca5a5" opacity=".45"/>
-                  <path d="M162 70 C158 75.5 157.5 78.5 158.5 81 C159.5 83.2 164.5 83.2 165.5 81 C166.5 78.5 166 75.5 162 70 Z" fill="#c81e2c"/>
-                  <circle cx="160.8" cy="78.8" r="1.1" fill="#ffe4e6"/>
+                  <circle cx="174" cy="80" r="7.5" fill="#fca5a5" opacity=".48"/>
+                  <path d="M174 71 C170 76.5 169.5 79.5 170.5 82 C171.5 84.2 176.5 84.2 177.5 82 C178.5 79.5 178 76.5 174 71 Z" fill="#dc1d2d" stroke="#1b120e" stroke-width=".9"/>
                 </g>
                 <g class="rs-spark-burst">
-                  <path d="M180 54 L182 59 L187 61 L182 63 L180 68 L178 63 L173 61 L178 59 Z" fill="#f2a41f"/>
-                  <path d="M150 48 C146.5 44.5 146.5 41 148.5 41 C149.3 41 150 41.7 150 42.4 C150 41.7 150.7 41 151.5 41 C153.5 41 153.5 44.5 150 48 Z" fill="#d82c45"/>
-                  <circle cx="204" cy="52" r="2.2" fill="#e87898"/>
+                  <path d="M170 50 L172 56 L178 58 L172 60 L170 66 L168 60 L162 58 L168 56 Z" fill="#ffd36b"/>
+                  <circle cx="188" cy="54" r="2.4" fill="#ff9eb5"/>
                 </g>
               </g>
             </svg>
@@ -2770,22 +2837,17 @@
           <div class="fam-col">
             <h3>কনেপক্ষ</h3>
             <span class="rl">বাবা ও মা</span>
-            <p>শ্রী বরেন চন্দ্র মাহাত<br>ও শ্রীমতী পূর্ণিমা মাহাত</p>
+            <p>শ্রী বরেন চন্দ্র মাহাত<br>শ্রীমতী পূর্ণিমা মাহাত</p>
             <span class="rl">দাদা</span>
             <p>শুভদীপ মাহাত</p>
           </div>
           <div class="fam-col">
             <h3>বরপক্ষ</h3>
             <span class="rl">বাবা ও মা</span>
-            <p>শ্রী মানিক চন্দ্র মাহাত<br>ও শ্রীমতী কল্পনা মাহাত</p>
+            <p>শ্রী মানিক চন্দ্র মাহাত<br>শ্রীমতী কল্পনা মাহাত</p>
             <span class="rl">দাদা ও বৌদি</span>
             <p>জয়দীপ মাহাত ও শ্রীমতী রিনা মাহাত</p>
           </div>
-        </div>
-
-        <div class="fam-note">
-          <p class="poem">দুইটি হৃদয়ে একটি আসন পাতিয়া বসো হে হৃদয়নাথ।<br>কল্যাণকরে মঙ্গলডোরে বাঁধিয়া রাখো হে দোঁহার হাত॥<br>প্রাণেশ, তোমার প্রেম অনন্ত জাগাক হৃদয়ে চিরবসন্ত,<br>যুগল প্রাণের মধুর মিলনে করো হে করুণনয়নপাত॥</p>
-          <p class="poet">— রবীন্দ্রনাথ ঠাকুর (দুইটি হৃদয়ে একটি আসন)</p>
         </div>
       </div>
     </section>
@@ -2797,6 +2859,10 @@
       <div class="dv" data-k="2" aria-hidden="true"></div>
       <p class="mut">আপনার উপস্থিতি আমাদের আনন্দ দ্বিগুণ করবে</p>
       <p class="big">আপনাদের সাথে আনন্দ ভাগ করে নেওয়ার অপেক্ষায়</p>
+      <div class="fam-note" style="margin: .4rem auto 1.6rem;">
+        <p class="poem">দুইটি হৃদয়ে একটি আসন পাতিয়া বসো হে হৃদয়নাথ।<br>কল্যাণকরে মঙ্গলডোরে বাঁধিয়া রাখো হে দোঁহার হাত॥<br>প্রাণেশ, তোমার প্রেম অনন্ত জাগাক হৃদয়ে চিরবসন্ত,<br>যুগল প্রাণের মধুর মিলনে করো হে করুণনয়নপাত॥</p>
+        <p class="poet">— রবীন্দ্রনাথ ঠাকুর (দুইটি হৃদয়ে একটি আসন)</p>
+      </div>
       <div class="footer-pradips" aria-hidden="true">
         <div class="pradip" data-pradip></div>
         <div class="pradip" data-pradip></div>
@@ -3683,7 +3749,7 @@
         if (ritualBoard) ritualBoard.setAttribute("data-step", String(rsCurrent));
         if (rsLineFill) {
           const frac = rsCurrent / (RS_TOTAL - 1);
-          rsLineFill.style.width = (frac * 80) + "%";
+          rsLineFill.style.width = "calc((100% - 40px) * " + frac + ")";
         }
         rsBtns.forEach(function (btn, i) {
           btn.classList.toggle("active", i === rsCurrent);
